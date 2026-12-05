@@ -9,6 +9,67 @@
 - **五终态交互编排**：支持结论直答、单轮差异驱动澄清（硬限 1 轮 + Top-3 分栏兜底）、三段式冲突预警、受限访问引导与证据缺口提示。
 - **变更与回归闭环**：支持群聊/文档实时接入、成员纠错提单、Owner 批准正式化、异步关联回归验证与一键回退。
 
+## 架构与核心流程
+
+### 五终态交互编排与双阶段权限隔离
+
+```mermaid
+flowchart TD
+    IN["用户提问 + 实时 User ACL + 会话记忆"] --> R["阶段 1：权限内混合检索（仅 global + 已授权项目）"]
+    R --> G["ACL Desync Guard 发送前硬校验 + 只追加 Trace 落盘"]
+    G --> E{"证据是否充分?"}
+    E -->|否| X["查询扩展补检（最多 1 次）"]
+    X --> E2{"补检后充分?"}
+    E2 -->|否| P["阶段 2：元数据探测（仅 discoverable=true，绝密项目静默）"]
+    P -->|命中受限项目| AG(["ACCESS_GUIDED · 受限引导（零正文 + 联系 Owner）"])
+    P -->|未命中 / 仅绝密项目| EG(["EVIDENCE_GAP · 证据缺口（说明已知边界）"])
+    E2 -->|是| D
+    E -->|是| D{"未锁定项目且多作用域口径确有差异?"}
+    D -->|是且 clarify_count=0| CL(["CLARIFY · 单轮澄清（硬限 1 轮）"])
+    D -->|是且已达澄清上限| FB["兜底分栏：Top-3 有权作用域简答"]
+    D -->|否| K{"命中冲突边或待确认信号?"}
+    K -->|是| CA(["CONFLICT_ALERT · 三段式冲突预警卡片"])
+    K -->|否| AD(["ANSWER_DIRECT · 结论先行 + 来源溯源"])
+
+    style IN fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B,stroke-width:1.5px
+    style R fill:#F0F9FF,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
+    style G fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D,stroke-width:1.5px
+    style X fill:#F0F9FF,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
+    style P fill:#F5F3FF,stroke:#7C3AED,color:#4C1D95,stroke-width:1.5px
+    style E fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:1.5px
+    style E2 fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:1.5px
+    style D fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:1.5px
+    style K fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:1.5px
+    style AG fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D,stroke-width:2px
+    style EG fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-width:1.5px
+    style CL fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
+    style FB fill:#F5F3FF,stroke:#7C3AED,color:#4C1D95,stroke-width:1.5px
+    style CA fill:#FFFBEB,stroke:#D97706,color:#78350F,stroke-width:2px
+    style AD fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:2px
+```
+
+### 知识单元 4 态生命周期与渠道入库锁死
+
+```mermaid
+flowchart LR
+    START(("多渠道入站")) -->|群聊 / 成员纠错 · 代码锁死| PC(["pending_confirmation · 待确认"])
+    START -->|正式规范 / 评审决议| EF(["effective · 正式生效"])
+    START -->|历史归档 · 代码锁死| DP(["deprecated · 已废弃"])
+
+    PC -->|Owner 批准正式化 · 旧版转 superseded| EF
+    PC -->|Owner 驳回草案| DP
+
+    EF -->|同作用域新版生效 · SUPERSEDES| SP(["superseded · 已替代"])
+    SP -->|Owner 一键回退| EF
+    EF -->|项目结项 / 策略下线| DP
+
+    style START fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.5px
+    style PC fill:#FFFBEB,stroke:#D97706,color:#78350F,stroke-width:2px
+    style EF fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:2px
+    style SP fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,stroke-width:1.5px
+    style DP fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-width:1.5px
+```
+
 ## 快速启动
 
 ### 方式一：免环境双击体验（独立单文件 HTML）
