@@ -1,0 +1,14 @@
+{
+  "doc_id": "doc_d12_chat_budget_noise",
+  "doc_version": 1,
+  "scope": "proj_double12",
+  "channel": "im_chat",
+  "title": "大促核心群聊：备选素材库上传提醒",
+  "published_at": "2026-11-27",
+  "authority_tier": "chat_informal",
+  "status": "pending_confirmation",
+  "group_name": "大促核心群",
+  "sender": "投放小周",
+  "timestamp": "2026-11-27",
+  "text": "双 12 备选素材库链接已上传云盘，大家记得按命名规范传图。需要找素材的同学可以从群内分享的入口查看，后续沟通素材名称时也方便大家对应到同一份文件。"
+}

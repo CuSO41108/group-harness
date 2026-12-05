@@ -1,0 +1,35 @@
+{
+  "workspace_id": "mvp_core",
+  "projects": [
+    {"project_id":"global","project_name":"团队通用规范层","discoverable":true,"owner_id":"user_zhangsan"},
+    {"project_id":"proj_feed_opt","project_name":"信息流原生广告日常改版","discoverable":true,"owner_id":"user_pm_chen"},
+    {"project_id":"proj_double12","project_name":"双12大促专项投放","discoverable":true,"owner_id":"user_lisi"},
+    {"project_id":"proj_stealth","project_name":"2027 Q1 激励视频底价重构试点","discoverable":false,"owner_id":"user_director_wu"},
+    {"project_id":"history_archive","project_name":"历史案例与归档区","discoverable":true,"owner_id":"user_zhangsan"}
+  ],
+  "users": [
+    {"user_id":"user_xiaowang","name":"小王","role":"member","allowed_projects":["proj_feed_opt"],"owned_scopes":[]},
+    {"user_id":"user_lisi","name":"李四","role":"owner","allowed_projects":["proj_feed_opt","proj_double12"],"owned_scopes":["proj_double12"]},
+    {"user_id":"user_pm_chen","name":"陈明","role":"owner","allowed_projects":["proj_feed_opt"],"owned_scopes":["proj_feed_opt"]},
+    {"user_id":"user_zhangsan","name":"张三","role":"owner","allowed_projects":["proj_feed_opt","proj_double12"],"owned_scopes":["global"]},
+    {"user_id":"user_director_wu","name":"吴敏","role":"owner","allowed_projects":["proj_feed_opt","proj_double12","proj_stealth"],"owned_scopes":["proj_stealth"]}
+  ],
+  "unit_ids": {
+    "doc_global_review_policy":{"review_sla":"ku_global_review_sla_v1","video_format":"ku_global_video_format_v1","medical_terms":"ku_global_medical_terms_v1"},
+    "doc_global_metric_defs":{"secondary_ctr":"ku_global_secondary_ctr_v1","brand_zone_threshold":"ku_global_brand_zone_v1"},
+    "doc_global_expense_sop":{"expense_approval":"ku_global_expense_v1"},
+    "doc_feed_prd":{"review_sla":"ku_feed_review_sla_v1","feed_freq_cap":"ku_feed_freq_prd_v1","secondary_ctr":"ku_feed_secondary_ctr_v1"},
+    "doc_feed_review_minutes":{"feed_freq_cap":"ku_feed_freq_minutes_v1"},
+    "doc_feed_chat_ctr2":{"secondary_ctr":"ku_feed_secondary_ctr_pending_v1"},
+    "doc_feed_faq_launch":{"feed_launch":"ku_feed_launch_v1","feed_rollback_threshold":"ku_feed_rollback_v1"},
+    "doc_d12_plan":{"review_sla":"ku_d12_review_sla_v1","daily_budget_cap":"ku_d12_budget_v1","rebate_cap":"ku_d12_rebate_v1","brand_zone_threshold":"ku_d12_brand_zone_v1"},
+    "doc_d12_kickoff_notes":{"campaign_schedule":"ku_d12_schedule_v1","emergency_contact":"ku_d12_emergency_v1","bid_approval":"ku_d12_bid_approval_v1"},
+    "doc_d12_chat_sla":{"review_sla":"ku_d12_review_sla_pending_v1"},
+    "doc_stealth_floor_pilot":{"stealth_floor":"ku_stealth_floor_v1"},
+    "doc_hist_d11_retro":{"rebate_cap":"ku_hist_rebate_v1","review_sla":"ku_hist_d11_sla_v1","daily_budget_cap":"ku_hist_budget_v1"},
+    "doc_hist_old_review_v0":{"review_sla":"ku_hist_old_sla_v1"},
+    "doc_global_api_onboarding":{"access_onboarding":"ku_global_access_v1"},
+    "doc_feed_chat_rollback_injected":{"feed_rollback_threshold":"ku_feed_rollback_pending_v1"},
+    "doc_feed_freq_prd_feedback":{"feed_freq_cap":"ku_feed_freq_feedback_pending_v1"}
+  }
+}

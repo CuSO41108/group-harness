@@ -1,0 +1,14 @@
+{
+  "doc_id": "doc_d12_chat_sla",
+  "doc_version": 1,
+  "scope": "proj_double12",
+  "channel": "im_chat",
+  "title": "大促核心群聊：Phoenix 过审时效待确认",
+  "published_at": "2026-11-26",
+  "authority_tier": "chat_informal",
+  "status": "pending_confirmation",
+  "group_name": "大促核心群",
+  "sender": "李四",
+  "timestamp": "2026-11-26",
+  "text": "刚和审核组对齐，Phoenix 广告过审时效大概率要再压到 2 小时内，等明早老板最后拍板确认。先在群里同步这个进展，方便大家准备后续排期；目前还没有最终确认，别直接按已经调整完成对外承诺。"
+}

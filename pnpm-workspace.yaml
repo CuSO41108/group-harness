@@ -1,0 +1,3 @@
+# tsx uses esbuild to transpile TypeScript tests; no native SQLite addon.
+allowBuilds:
+  esbuild: true

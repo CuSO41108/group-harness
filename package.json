@@ -1,0 +1,51 @@
+{
+  "name": "team-knowledge-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0 <23",
+    "pnpm": ">=11"
+  },
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "typecheck:web": "tsc -p src/web/tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json && pnpm build:web",
+    "build:web": "vite build -c src/web/vite.config.ts",
+    "build:standalone": "tsx scripts/build-standalone-demo.ts",
+    "dev:web": "vite -c src/web/vite.config.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "pnpm typecheck && pnpm typecheck:web && pnpm test && pnpm build",
+    "eval:validate": "tsx scripts/validate-data.ts",
+    "eval": "tsx src/eval/runner.ts",
+    "trace:report": "tsx src/eval/report.ts",
+    "demo:closed-loop": "tsx src/eval/closed-loop-demo.ts",
+    "eval:phase-a": "tsx src/eval/phase-a.ts",
+    "eval:phase-a:report": "tsx src/eval/phase-a-report.ts",
+    "eval:phase-b": "tsx src/eval/phase-b.ts",
+    "eval:phase-b:report": "tsx src/eval/phase-b-report.ts",
+    "dev:server": "tsx src/server/index.ts",
+    "start": "node dist/server/index.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23",
+    "lucide-react": "^1.83.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.8.1",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

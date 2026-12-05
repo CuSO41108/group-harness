@@ -1,0 +1,33 @@
+concepts:
+  - topic_key: review_sla
+    canonical_name: 素材审核 SLA
+    aliases: ["素材审核SLA", "过审时效", "审核耗时", "审核时效", "Review SLA", "ad review sla", "绿色通道时效"]
+  - topic_key: daily_budget_cap
+    canonical_name: 单日投放预算上限
+    aliases: ["日预算上限", "单日预算", "预算封顶", "Daily Budget Cap"]
+  - topic_key: rebate_cap
+    canonical_name: 商家返点补贴上限
+    aliases: ["返点上限", "补贴上限", "返点政策", "大促返点"]
+  - topic_key: secondary_ctr
+    canonical_name: 二跳率
+    aliases: ["CTR2", "二跳点击率", "落地页二跳率", "Secondary CTR"]
+  - topic_key: brand_zone_threshold
+    canonical_name: 品牌专区起投门槛
+    aliases: ["品专门槛", "品专打包价", "品牌专区价格", "Brand Zone"]
+  - topic_key: feed_freq_cap
+    canonical_name: 信息流首屏频控上限
+    aliases: ["首屏频控", "广告频控上限", "频次控制", "Frequency Cap"]
+  - topic_key: expense_approval
+    canonical_name: 外采素材报销审批
+    aliases: ["报销流程", "报销审批", "素材报销SOP"]
+
+project_aliases:
+  - project_id: proj_feed_opt
+    canonical_name: 信息流原生广告日常改版
+    aliases: ["项目A", "信息流改版", "信息流日常", "原生日常", "Feed改版"]
+  - project_id: proj_double12
+    canonical_name: 双12大促专项投放
+    aliases: ["项目B", "双12", "双十二", "双12大促", "Phoenix", "凤凰项目", "大促专项"]
+  - project_id: proj_stealth
+    canonical_name: 2027 Q1 激励视频底价重构试点
+    aliases: ["保密项目S", "激励视频底价重构", "底价重构试点"]

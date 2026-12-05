@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+dist/
+out/
+.env
+.env.*
+!.env.example
+.claude/
+.agents/
+.codex/
+*.log
+*.db
+*.db-shm
+*.db-wal
+traces/
+coverage/
+.tmp/

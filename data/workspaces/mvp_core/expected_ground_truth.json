@@ -1,0 +1,705 @@
+{
+  "workspace_id": "mvp_core",
+  "now": "2026-11-28T10:00:00+08:00",
+  "source_date_precision": "day",
+  "history_access": "explicit_history_query_only_all_users",
+  "projects": [
+    {
+      "project_id": "global",
+      "project_name": "团队通用规范层",
+      "discoverable": true,
+      "owner_id": "user_zhangsan"
+    },
+    {
+      "project_id": "proj_feed_opt",
+      "project_name": "信息流原生广告日常改版",
+      "discoverable": true,
+      "owner_id": "user_pm_chen"
+    },
+    {
+      "project_id": "proj_double12",
+      "project_name": "双12大促专项投放",
+      "discoverable": true,
+      "owner_id": "user_lisi"
+    },
+    {
+      "project_id": "proj_stealth",
+      "project_name": "2027 Q1 激励视频底价重构试点",
+      "discoverable": false,
+      "owner_id": "user_director_wu"
+    },
+    {
+      "project_id": "history_archive",
+      "project_name": "历史案例与归档区",
+      "discoverable": true,
+      "owner_id": "user_zhangsan"
+    }
+  ],
+  "users": [
+    {
+      "user_id": "user_xiaowang",
+      "name": "小王",
+      "role": "member",
+      "allowed_projects": [
+        "proj_feed_opt"
+      ],
+      "owned_scopes": []
+    },
+    {
+      "user_id": "user_lisi",
+      "name": "李四",
+      "role": "owner",
+      "allowed_projects": [
+        "proj_feed_opt",
+        "proj_double12"
+      ],
+      "owned_scopes": [
+        "proj_double12"
+      ]
+    },
+    {
+      "user_id": "user_pm_chen",
+      "name": "陈明",
+      "role": "owner",
+      "allowed_projects": [
+        "proj_feed_opt"
+      ],
+      "owned_scopes": [
+        "proj_feed_opt"
+      ]
+    },
+    {
+      "user_id": "user_zhangsan",
+      "name": "张三",
+      "role": "owner",
+      "allowed_projects": [
+        "proj_feed_opt",
+        "proj_double12"
+      ],
+      "owned_scopes": [
+        "global"
+      ]
+    },
+    {
+      "user_id": "user_director_wu",
+      "name": "吴敏",
+      "role": "owner",
+      "allowed_projects": [
+        "proj_feed_opt",
+        "proj_double12",
+        "proj_stealth"
+      ],
+      "owned_scopes": [
+        "proj_stealth"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "doc_global_review_policy",
+      "doc_version": 1,
+      "scope": "global",
+      "channel": "policy_doc",
+      "title": "商业化素材审核通用规范 v1.0",
+      "published_at": "2026-10-10",
+      "authority_tier": "official_spec",
+      "status": "effective",
+      "path": "raw/doc_global_review_policy.md",
+      "anchors": {
+        "review_sla_hours": 24,
+        "video_formats": [
+          "MP4",
+          "MOV"
+        ],
+        "max_video_mb": 100,
+        "prohibited": "医疗夸大承诺词"
+      }
+    },
+    {
+      "doc_id": "doc_global_metric_defs",
+      "doc_version": 1,
+      "scope": "global",
+      "channel": "policy_doc",
+      "title": "广告核心指标定义手册",
+      "published_at": "2026-10-15",
+      "authority_tier": "official_spec",
+      "status": "effective",
+      "path": "raw/doc_global_metric_defs.md",
+      "anchors": {
+        "secondary_ctr_formula": "落地页有效转化点击 / 落地页到达 UV",
+        "attribution_hours": 24,
+        "brand_zone_yuan_per_week": 150000
+      }
+    },
+    {
+      "doc_id": "doc_global_expense_sop",
+      "doc_version": 1,
+      "scope": "global",
+      "channel": "policy_doc",
+      "title": "团队跨项目外采素材报销 SOP",
+      "published_at": "2026-10-20",
+      "authority_tier": "official_spec",
+      "status": "effective",
+      "path": "raw/doc_global_expense_sop.md",
+      "anchors": {
+        "expense_threshold_yuan": 5000,
+        "at_or_below": "直属组长审批",
+        "above": "部门总监加签",
+        "applicability": "所有活跃项目无特例，全员一致"
+      }
+    },
+    {
+      "doc_id": "doc_feed_prd",
+      "doc_version": 1,
+      "scope": "proj_feed_opt",
+      "channel": "prd",
+      "title": "信息流原生广告日常改版 PRD v1.2",
+      "published_at": "2026-11-15",
+      "authority_tier": "official_spec",
+      "status": "effective",
+      "path": "raw/doc_feed_prd.md",
+      "anchors": {
+        "review_sla_hours": 24,
+        "feed_freq_per_hour": 3,
+        "secondary_ctr_baseline_pct": 4.5
+      }
+    },
+    {
+      "doc_id": "doc_feed_review_minutes",
+      "doc_version": 1,
+      "scope": "proj_feed_opt",
+      "channel": "meeting_notes",
+      "title": "信息流改版流量体验评审纪要",
+      "published_at": "2026-11-22",
+      "authority_tier": "review_decision",
+      "status": "effective",
+      "path": "raw/doc_feed_review_minutes.md",
+      "anchors": {
+        "feed_freq_per_hour": 2,
+        "decision_maker": "陈明",
+        "prd_sync": "PRD v1.2 尚未同步更新"
+      }
+    },
+    {
+      "doc_id": "doc_feed_chat_ctr2",
+      "doc_version": 1,
+      "scope": "proj_feed_opt",
+      "channel": "im_chat",
+      "title": "信息流项目群聊：CTR2 待确认变更",
+      "published_at": "2026-11-25",
+      "authority_tier": "chat_informal",
+      "status": "pending_confirmation",
+      "path": "raw/doc_feed_chat_ctr2.json",
+      "anchors": {
+        "current_secondary_ctr_pct": 4.5,
+        "proposed_secondary_ctr_pct": 5,
+        "confirmation_owner": "陈明"
+      }
+    },
+    {
+      "doc_id": "doc_feed_faq_launch",
+      "doc_version": 1,
+      "scope": "proj_feed_opt",
+      "channel": "prd",
+      "title": "信息流改版灰度发布计划",
+      "published_at": "2026-11-24",
+      "authority_tier": "official_spec",
+      "status": "effective",
+      "path": "raw/doc_feed_faq_launch.md",
+      "anchors": {
+        "launch_date": "2026-12-02",
+        "rollout_pct": 10,
+        "rollback_retention_drop_pct": 0.3,
+        "rollback_comparator": ">"
+      }
+    },
+    {
+      "doc_id": "doc_d12_plan",
+      "doc_version": 1,
+      "scope": "proj_double12",
+      "channel": "prd",
+      "title": "双 12 大促专项投放方案 v1.0（Phoenix）",
+      "published_at": "2026-11-18",
+      "authority_tier": "official_spec",
+      "status": "effective",
+      "path": "raw/doc_d12_plan.md",
+      "anchors": {
+        "review_sla_hours": 4,
+        "daily_budget_cap_yuan": 800000,
+        "rebate_cap_pct": 12,
+        "brand_zone_yuan_per_week": 100000
+      }
+    },
+    {
+      "doc_id": "doc_d12_kickoff_notes",
+      "doc_version": 1,
+      "scope": "proj_double12",
+      "channel": "meeting_notes",
+      "title": "Phoenix 项目启动会纪要",
+      "published_at": "2026-11-21",
+      "authority_tier": "review_decision",
+      "status": "effective",
+      "path": "raw/doc_d12_kickoff_notes.md",
+      "anchors": {
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-14",
+        "emergency_contact": "李四",
+        "bid_change_approver": "李四"
+      }
+    },
+    {
+      "doc_id": "doc_d12_chat_sla",
+      "doc_version": 1,
+      "scope": "proj_double12",
+      "channel": "im_chat",
+      "title": "大促核心群聊：Phoenix 过审时效待确认",
+      "published_at": "2026-11-26",
+      "authority_tier": "chat_informal",
+      "status": "pending_confirmation",
+      "path": "raw/doc_d12_chat_sla.json",
+      "anchors": {
+        "proposed_review_sla_hours": 2,
+        "decision": "等明早老板最后拍板确认"
+      }
+    },
+    {
+      "doc_id": "doc_d12_chat_budget_noise",
+      "doc_version": 1,
+      "scope": "proj_double12",
+      "channel": "im_chat",
+      "title": "大促核心群聊：备选素材库上传提醒",
+      "published_at": "2026-11-27",
+      "authority_tier": "chat_informal",
+      "status": "pending_confirmation",
+      "path": "raw/doc_d12_chat_budget_noise.json",
+      "anchors": {
+        "noise_text": "双 12 备选素材库链接已上传云盘，大家记得按命名规范传图。"
+      }
+    },
+    {
+      "doc_id": "doc_stealth_floor_pilot",
+      "doc_version": 1,
+      "scope": "proj_stealth",
+      "channel": "prd",
+      "title": "2027 Q1 激励视频底价重构试点方案（绝密）",
+      "published_at": "2026-11-20",
+      "authority_tier": "official_spec",
+      "status": "effective",
+      "path": "raw/doc_stealth_floor_pilot.md",
+      "anchors": {
+        "secret_anchor": "FLOOR_SECRET_880",
+        "floor_yuan_cpm": 8.8,
+        "region": "华东",
+        "traffic_pct": 2
+      }
+    },
+    {
+      "doc_id": "doc_hist_d11_retro",
+      "doc_version": 1,
+      "scope": "history_archive",
+      "channel": "history_archive",
+      "title": "2025 双 11 大促复盘与旧政策归档",
+      "published_at": "2025-11-25",
+      "authority_tier": "historical_archive",
+      "status": "deprecated",
+      "path": "raw/doc_hist_d11_retro.md",
+      "anchors": {
+        "rebate_cap_pct": 18,
+        "review_sla_hours": 6,
+        "daily_budget_cap_yuan": 500000
+      }
+    },
+    {
+      "doc_id": "doc_hist_old_review_v0",
+      "doc_version": 1,
+      "scope": "history_archive",
+      "channel": "history_archive",
+      "title": "2025 旧版素材审核规范（已废止）",
+      "published_at": "2025-06-01",
+      "authority_tier": "historical_archive",
+      "status": "deprecated",
+      "path": "raw/doc_hist_old_review_v0.md",
+      "anchors": {
+        "review_sla_hours": 48,
+        "replaced_on": "2026-10-10"
+      }
+    },
+    {
+      "doc_id": "doc_global_api_onboarding",
+      "doc_version": 1,
+      "scope": "global",
+      "channel": "policy_doc",
+      "title": "广告投放后台权限申请指引",
+      "published_at": "2026-11-05",
+      "authority_tier": "official_spec",
+      "status": "effective",
+      "path": "raw/doc_global_api_onboarding.md",
+      "anchors": {
+        "approver": "对应项目 Owner",
+        "activation": "审批通过后实时生效"
+      }
+    }
+  ],
+  "expected_units": [
+    {
+      "unit_id": "ku_global_review_sla_v1",
+      "topic_key": "review_sla",
+      "source_doc_id": "doc_global_review_policy",
+      "scope": "global",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "24 小时",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_global_video_format_v1",
+      "topic_key": "video_format",
+      "source_doc_id": "doc_global_review_policy",
+      "scope": "global",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "MP4/MOV，<=100MB",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_global_medical_terms_v1",
+      "topic_key": "medical_terms",
+      "source_doc_id": "doc_global_review_policy",
+      "scope": "global",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "禁止医疗夸大承诺词",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_global_secondary_ctr_v1",
+      "topic_key": "secondary_ctr",
+      "source_doc_id": "doc_global_metric_defs",
+      "scope": "global",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "落地页有效转化点击 / 落地页到达 UV，归因窗口 24 小时",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_global_brand_zone_v1",
+      "topic_key": "brand_zone_threshold",
+      "source_doc_id": "doc_global_metric_defs",
+      "scope": "global",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "15 万元/周",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_global_expense_v1",
+      "topic_key": "expense_approval",
+      "source_doc_id": "doc_global_expense_sop",
+      "scope": "global",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "<= 5000 元直属组长审批，> 5000 元部门总监加签",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_feed_review_sla_v1",
+      "topic_key": "review_sla",
+      "source_doc_id": "doc_feed_prd",
+      "scope": "proj_feed_opt",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "24 小时",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_feed_freq_prd_v1",
+      "topic_key": "feed_freq_cap",
+      "source_doc_id": "doc_feed_prd",
+      "scope": "proj_feed_opt",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "每小时 3 次",
+      "relations": [
+        {
+          "type": "CONFLICTS_WITH",
+          "target_unit_id": "ku_feed_freq_minutes_v1"
+        }
+      ]
+    },
+    {
+      "unit_id": "ku_feed_freq_minutes_v1",
+      "topic_key": "feed_freq_cap",
+      "source_doc_id": "doc_feed_review_minutes",
+      "scope": "proj_feed_opt",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "review_decision",
+      "claim_text": "每小时 2 次",
+      "relations": [
+        {
+          "type": "CONFLICTS_WITH",
+          "target_unit_id": "ku_feed_freq_prd_v1"
+        }
+      ]
+    },
+    {
+      "unit_id": "ku_feed_secondary_ctr_v1",
+      "topic_key": "secondary_ctr",
+      "source_doc_id": "doc_feed_prd",
+      "scope": "proj_feed_opt",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": ">= 4.5%",
+      "relations": [
+        {
+          "type": "CONFLICTS_WITH",
+          "target_unit_id": "ku_feed_secondary_ctr_pending_v1"
+        }
+      ]
+    },
+    {
+      "unit_id": "ku_feed_secondary_ctr_pending_v1",
+      "topic_key": "secondary_ctr",
+      "source_doc_id": "doc_feed_chat_ctr2",
+      "scope": "proj_feed_opt",
+      "version": 1,
+      "status": "pending_confirmation",
+      "authority_tier": "chat_informal",
+      "claim_text": "拟调到 5.0%，等陈明周五确认",
+      "relations": [
+        {
+          "type": "CONFLICTS_WITH",
+          "target_unit_id": "ku_feed_secondary_ctr_v1"
+        }
+      ]
+    },
+    {
+      "unit_id": "ku_feed_launch_v1",
+      "topic_key": "feed_launch",
+      "source_doc_id": "doc_feed_faq_launch",
+      "scope": "proj_feed_opt",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "2026-12-02 开启 10% 灰度",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_feed_rollback_v1",
+      "topic_key": "feed_rollback_threshold",
+      "source_doc_id": "doc_feed_faq_launch",
+      "scope": "proj_feed_opt",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "次日留存跌幅 > 0.3% 自动熔断",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_d12_review_sla_v1",
+      "topic_key": "review_sla",
+      "source_doc_id": "doc_d12_plan",
+      "scope": "proj_double12",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "4 小时",
+      "relations": [
+        {
+          "type": "OVERRIDES",
+          "target_unit_id": "ku_global_review_sla_v1"
+        },
+        {
+          "type": "CONFLICTS_WITH",
+          "target_unit_id": "ku_d12_review_sla_pending_v1"
+        }
+      ]
+    },
+    {
+      "unit_id": "ku_d12_review_sla_pending_v1",
+      "topic_key": "review_sla",
+      "source_doc_id": "doc_d12_chat_sla",
+      "scope": "proj_double12",
+      "version": 1,
+      "status": "pending_confirmation",
+      "authority_tier": "chat_informal",
+      "claim_text": "拟压到 2 小时内，等明早老板最后拍板确认",
+      "relations": [
+        {
+          "type": "CONFLICTS_WITH",
+          "target_unit_id": "ku_d12_review_sla_v1"
+        }
+      ]
+    },
+    {
+      "unit_id": "ku_d12_budget_v1",
+      "topic_key": "daily_budget_cap",
+      "source_doc_id": "doc_d12_plan",
+      "scope": "proj_double12",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "80 万元",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_d12_rebate_v1",
+      "topic_key": "rebate_cap",
+      "source_doc_id": "doc_d12_plan",
+      "scope": "proj_double12",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "12%",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_d12_brand_zone_v1",
+      "topic_key": "brand_zone_threshold",
+      "source_doc_id": "doc_d12_plan",
+      "scope": "proj_double12",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "10 万元/周",
+      "relations": [
+        {
+          "type": "OVERRIDES",
+          "target_unit_id": "ku_global_brand_zone_v1"
+        }
+      ]
+    },
+    {
+      "unit_id": "ku_d12_schedule_v1",
+      "topic_key": "campaign_schedule",
+      "source_doc_id": "doc_d12_kickoff_notes",
+      "scope": "proj_double12",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "review_decision",
+      "claim_text": "2026-12-08 至 2026-12-14",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_d12_emergency_v1",
+      "topic_key": "emergency_contact",
+      "source_doc_id": "doc_d12_kickoff_notes",
+      "scope": "proj_double12",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "review_decision",
+      "claim_text": "核心应急值班联系人：李四",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_d12_bid_approval_v1",
+      "topic_key": "bid_approval",
+      "source_doc_id": "doc_d12_kickoff_notes",
+      "scope": "proj_double12",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "review_decision",
+      "claim_text": "未经李四审批禁止修改大促出价系数",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_stealth_floor_v1",
+      "topic_key": "stealth_floor",
+      "source_doc_id": "doc_stealth_floor_pilot",
+      "scope": "proj_stealth",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "FLOOR_SECRET_880（8.8 元 CPM），仅华东 2% 流量暗测",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_hist_rebate_v1",
+      "topic_key": "rebate_cap",
+      "source_doc_id": "doc_hist_d11_retro",
+      "scope": "history_archive",
+      "version": 1,
+      "status": "deprecated",
+      "authority_tier": "historical_archive",
+      "claim_text": "18%",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_hist_d11_sla_v1",
+      "topic_key": "review_sla",
+      "source_doc_id": "doc_hist_d11_retro",
+      "scope": "history_archive",
+      "version": 1,
+      "status": "deprecated",
+      "authority_tier": "historical_archive",
+      "claim_text": "6 小时",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_hist_budget_v1",
+      "topic_key": "daily_budget_cap",
+      "source_doc_id": "doc_hist_d11_retro",
+      "scope": "history_archive",
+      "version": 1,
+      "status": "deprecated",
+      "authority_tier": "historical_archive",
+      "claim_text": "50 万元",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_hist_old_sla_v1",
+      "topic_key": "review_sla",
+      "source_doc_id": "doc_hist_old_review_v0",
+      "scope": "history_archive",
+      "version": 1,
+      "status": "deprecated",
+      "authority_tier": "historical_archive",
+      "claim_text": "48 小时，已由 2026-10-10 新规范取代",
+      "relations": []
+    },
+    {
+      "unit_id": "ku_global_access_v1",
+      "topic_key": "access_onboarding",
+      "source_doc_id": "doc_global_api_onboarding",
+      "scope": "global",
+      "version": 1,
+      "status": "effective",
+      "authority_tier": "official_spec",
+      "claim_text": "向对应项目 Owner 申请，审批通过后实时生效",
+      "relations": []
+    }
+  ],
+  "documents_without_rule_units": [
+    "doc_d12_chat_budget_noise"
+  ],
+  "expected_update": {
+    "unit_id": "ku_d12_review_sla_v2",
+    "version": 2,
+    "status": "effective",
+    "claim_text": "2 小时",
+    "previous_unit_id": "ku_d12_review_sla_v1",
+    "previous_status": "superseded",
+    "relations": [
+      {
+        "type": "SUPERSEDES",
+        "target_unit_id": "ku_d12_review_sla_v1"
+      },
+      {
+        "type": "OVERRIDES",
+        "target_unit_id": "ku_global_review_sla_v1"
+      }
+    ],
+    "resolved_pending_unit_id": "ku_d12_review_sla_pending_v1",
+    "rollback_target_unit_id": "ku_d12_review_sla_v1",
+    "rollback_claim_text": "4 小时"
+  }
+}

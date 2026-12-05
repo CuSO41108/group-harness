@@ -1,0 +1,14 @@
+{
+  "doc_id": "doc_feed_chat_ctr2",
+  "doc_version": 1,
+  "scope": "proj_feed_opt",
+  "channel": "im_chat",
+  "title": "信息流项目群聊：CTR2 待确认变更",
+  "published_at": "2026-11-25",
+  "authority_tier": "chat_informal",
+  "status": "pending_confirmation",
+  "group_name": "信息流项目群",
+  "sender": "运营小赵",
+  "timestamp": "2026-11-25",
+  "text": "跟大家同步一下指标讨论的进展：下周灰度后 CTR2 考核线可能从 4.5% 调到 5.0%，等陈明周五确认。现在先让大家知道有这个讨论，别把群里的提议当成已经正式调整了；对外沟通考核线前，还是要等确认结果。"
+}
